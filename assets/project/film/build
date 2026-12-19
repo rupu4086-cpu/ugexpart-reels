@@ -1,0 +1,3 @@
+#!/bin/bash
+set -e
+g++ -Wno-narrowing -O3 -std=c++17 -ffast-math -march=native -fopenmp movie.cpp -o movie -l:libcairo.so.2 -l:libpangocairo-1.0.so.0 -l:libpango-1.0.so.0 -l:libgobject-2.0.so.0

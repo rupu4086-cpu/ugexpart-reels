@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eo pipefail
+bash redo
+ffmpeg -hide_banner -loglevel error -y -i video.mp4 -i master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 224k -ar 48000 -metadata:s:a:0 language=hin -movflags +faststart -t 60 Reel.mp4
+ffprobe -v error -show_entries format=duration,size:stream=codec_name,codec_type,pix_fmt,width,height,r_frame_rate,color_space,channels,sample_rate,start_time,duration,nb_frames -of compact Reel.mp4
+ffmpeg -xerror -v error -i Reel.mp4 -f null -
+ffmpeg -loglevel error -y -i Reel.mp4 -vf "select='eq(n,80)+eq(n,99)+eq(n,154)+eq(n,191)+eq(n,960)+eq(n,1400)',scale=268:476,tile=3x2:padding=3" -frames:v 1 -q:v 2 timing.jpg

@@ -1,0 +1,13 @@
+interface:
+  display_name: UGEXPART Reels
+  short_description: Animate Hindi reels and long 2D documentaries
+  default_prompt: Use $ugexpart-reels to turn my script into an original animated documentary with synchronized Hindi captions and sound.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
